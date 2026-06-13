@@ -1,15 +1,19 @@
 const express = require('express');
 const router = express.Router();
 
-const ctrlTrips = require('../controllers/trips');
+const tripsController = require('../controllers/trips');
 
-// Trips routes
+// define route for our trips endpoint
 router
     .route('/trips')
-    .get(ctrlTrips.tripsList);
-    
+    .get(tripsController.tripsList)
+    .post(tripsController.tripsAddTrip);
+
+// GET Method routes tripsFindByCode - requires parameter
+// PUT Method routes tripsUpdateTrip - requires parameter
 router
     .route('/trips/:tripCode')
-    .get(ctrlTrips.tripsFindByCode);
+    .get(tripsController.tripsFindByCode)
+    .put(tripsController.tripsUpdateTrip);
 
 module.exports = router;
